@@ -7,9 +7,6 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
-
-import java.sql.Date;
-import java.time.LocalDate;
 import jakarta.validation.constraints.*;
 
 @Getter
@@ -27,12 +24,12 @@ public class RentalManageDto {
     @NotNull(message = "貸出ステータスは必須です")
     private Integer rentalStatus;
 
-    @NotNull(message = "貸出予定日は必須項目です。")
-    @DateTimeFormat(pattern = "yyyy/MM/dd")
+    @NotNull(message = "貸出予定日は必須です")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate expectedRentalOn;
 
     @NotNull(message = "返却予定日は必須項目です。")
-    @DateTimeFormat(pattern = "yyyy/MM/dd")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate expectedReturnOn;
 
     private Timestamp rentalAt;
